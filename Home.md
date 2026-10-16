@@ -20,4 +20,3 @@ Use this wiki to install the mod, connect Twitch, configure controls, and learn 
 - Fabric API
 - Mod Menu
 - Java 21
-

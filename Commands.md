@@ -31,6 +31,7 @@ If a prefix is configured, include it before the command, for example `!W`.
 | `/chatcraft connect` | Connect to Twitch |
 | `/chatcraft disconnect` | Disconnect and release simulated keys |
 | `/chatcraft status` | Show connection status and queue size |
+| `/chatcraft dashboard` | Show the clickable local HTTPS dashboard link |
 | `/chatcraft test <command>` | Test through the same parser and action queue used by Twitch |
 | `/chatcraft clearqueue` | Clear the queue and release simulated keys |
 

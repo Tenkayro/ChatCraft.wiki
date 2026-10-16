@@ -7,6 +7,7 @@ Use this wiki to install the mod, connect Twitch, configure controls, and learn 
 ## Documentation
 
 - [Installation](Installation)
+- [Local Dashboard](Dashboard)
 - [Twitch OAuth Setup](Twitch-OAuth-Setup)
 - [Configuration](Configuration)
 - [Commands](Commands)

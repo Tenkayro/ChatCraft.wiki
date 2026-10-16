@@ -4,8 +4,7 @@ Open **Mods → ChatCraft → Configure** in Minecraft.
 
 ## Settings
 
-- **Twitch channel:** Channel name without `#`.
-- **Twitch username:** Account that authorized the access token.
+- **Twitch username:** Account that authorized the access token. This is also the channel ChatCraft joins. Capitalization does not matter, and a leading `@` or `#` is removed automatically.
 - **OAuth/access token:** Token created during the OAuth setup.
 - **Command prefix:** Optional prefix, such as `!`.
 - **Enable controls:** Enables or disables commands from Twitch.
@@ -20,6 +19,8 @@ Open **Mods → ChatCraft → Configure** in Minecraft.
 Select **Save & Done**, then use the **Connect** button or `/chatcraft connect`.
 
 Settings are stored locally in `config/chatcraft.json`. The token is not logged and the config file is ignored by this repository.
+
+The Twitch Client ID is entered in the [local dashboard](Dashboard), not on this screen. Saving a token through the dashboard also fills in the validated Twitch username automatically.
 
 ## Prefixes
 

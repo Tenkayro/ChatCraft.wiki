@@ -3,7 +3,7 @@
 ## Twitch commands do not work
 
 1. Run `/chatcraft status`.
-2. Check the configured channel and Twitch username.
+2. Check the configured Twitch username. It is also used as the channel name.
 3. Confirm that the token belongs to that exact username.
 4. Validate the token with Twitch's `/validate` endpoint.
 5. Make sure **Enable controls** is active.
@@ -11,10 +11,18 @@
 
 ## Twitch does not connect
 
-- Confirm that the channel and username do not contain `#` or spaces.
+- Confirm that the username is correct. Capitalization and a leading `@` or `#` are normalized automatically.
 - Generate a new access token if the current one has expired or was revoked.
 - Make sure the token includes the `chat:read` scope.
 - Enable auto-reconnect if the connection should recover automatically.
+
+## Dashboard does not open
+
+- Run `/chatcraft status` and check the dashboard status.
+- Make sure another program is not using TCP port `38473`.
+- Use exactly `https://localhost:38473`.
+- The browser certificate warning is expected for the locally generated certificate. Open the dashboard and confirm it before beginning Twitch authorization.
+- Keep Minecraft running while using the dashboard.
 
 ## A movement key remains active
 

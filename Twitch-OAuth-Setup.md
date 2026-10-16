@@ -1,52 +1,47 @@
 # Twitch OAuth Setup
 
-ChatCraft needs a Twitch user access token with the `chat:read` scope. Treat this token like a password.
+ChatCraft 1.1.0 and newer includes a local HTTPS dashboard that creates the Twitch authorization link, receives the redirect, validates the token, and can save it directly to the mod configuration.
 
 ## Register a Twitch application
 
 1. Sign in to the [Twitch Developer Console](https://dev.twitch.tv/console/apps).
 2. Select **Register Your Application**.
-3. Enter a unique application name, such as `ChatCraft Local`.
-4. Add `https://localhost:3000` as the OAuth Redirect URL.
+3. Enter a unique name, such as `ChatCraft Local`.
+4. Add this exact OAuth Redirect URL:
+
+   ```text
+   https://localhost:38473/oauth/callback
+   ```
+
 5. Select **Chat Bot** as the category.
 6. Select **Public** as the client type.
 7. Create the application and copy its **Client ID**.
 
-You do not need a client secret. Never enter a client secret into ChatCraft.
+You do not need a client secret. Never create or enter a client secret for ChatCraft.
 
-## Generate an access token
+## Authorize through the dashboard
 
-Open PowerShell and replace the placeholder with your Client ID:
+1. Start Minecraft with ChatCraft installed.
+2. Enter a world or server. ChatCraft posts a clickable dashboard link in the local Minecraft chat. You can also run `/chatcraft dashboard`.
+3. Open `https://localhost:38473`.
+4. Your browser will warn that the locally generated HTTPS certificate is not trusted. Confirm the local certificate once before continuing. This is expected because ChatCraft creates the certificate locally and does not install a system-wide certificate authority.
+5. Enter the Twitch **Client ID** in the dashboard.
+6. Select **Authorize with Twitch** and approve the `chat:read` permission.
+7. Twitch redirects back to the dashboard. The access token is displayed there.
+8. Either copy the token or select **Save to ChatCraft**.
 
-```powershell
-$clientId = "YOUR_CLIENT_ID"
-$state = [guid]::NewGuid().ToString("N")
-$url = "https://id.twitch.tv/oauth2/authorize?response_type=token&client_id=$clientId&redirect_uri=https%3A%2F%2Flocalhost%3A3000&scope=chat%3Aread&state=$state"
-Start-Process $url
-```
+When saved through the dashboard, ChatCraft validates the token with Twitch, checks the Client ID and `chat:read` scope, obtains the Twitch username, and stores both the username and token locally. The token never appears in ChatCraft logs or the dashboard status API.
 
-Sign in to Twitch and authorize the application. The browser will then try to open `https://localhost:3000`. A connection or certificate error is expected because no local web server is running.
+## Important redirect rule
 
-The address bar contains a URL similar to:
+The dashboard uses the fixed port `38473`. Twitch requires the redirect URL to match the registered URL exactly, so do not change the protocol, hostname, port, or path.
 
-```text
-https://localhost:3000/#access_token=YOUR_TOKEN&scope=chat%3Aread&state=...&token_type=bearer
-```
-
-Copy only the value between `access_token=` and the next `&`.
-
-Optionally validate it:
-
-```powershell
-curl.exe -H "Authorization: OAuth YOUR_TOKEN" https://id.twitch.tv/oauth2/validate
-```
-
-The response should show the Twitch login, `chat:read` scope, and an `expires_in` value.
+If another program already uses port `38473`, close that program and restart Minecraft. `/chatcraft status` shows whether the dashboard started successfully.
 
 ## Security
 
-- Never share the token in chat, screenshots, logs, or commits.
+- The server binds only to the local loopback interface and is not available to other computers.
+- Treat the OAuth token like a password.
+- Never share it in chat, screenshots, logs, or commits.
 - Never commit `config/chatcraft.json`.
-- ChatCraft does not log the token.
 - Revoke and replace a token immediately if it is exposed.
-

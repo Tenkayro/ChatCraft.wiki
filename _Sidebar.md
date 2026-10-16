@@ -2,6 +2,7 @@
 
 - [Home](Home)
 - [Installation](Installation)
+- [Local Dashboard](Dashboard)
 - [Twitch OAuth Setup](Twitch-OAuth-Setup)
 - [Configuration](Configuration)
 - [Commands](Commands)

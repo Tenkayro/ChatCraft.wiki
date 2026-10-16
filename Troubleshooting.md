@@ -1,0 +1,44 @@
+# Troubleshooting
+
+## Twitch commands do not work
+
+1. Run `/chatcraft status`.
+2. Check the configured channel and Twitch username.
+3. Confirm that the token belongs to that exact username.
+4. Validate the token with Twitch's `/validate` endpoint.
+5. Make sure **Enable controls** is active.
+6. Check the command prefix and cooldown.
+
+## Twitch does not connect
+
+- Confirm that the channel and username do not contain `#` or spaces.
+- Generate a new access token if the current one has expired or was revoked.
+- Make sure the token includes the `chat:read` scope.
+- Enable auto-reconnect if the connection should recover automatically.
+
+## A movement key remains active
+
+Run:
+
+```text
+/chatcraft clearqueue
+```
+
+ChatCraft also releases simulated keys automatically when Twitch disconnects, the world unloads, the client stops, or an action fails.
+
+## Slot labels are missing
+
+- Make sure **Slot overlay** is enabled.
+- Open a Minecraft screen backed by a `ScreenHandler`.
+- Some unusual modded screens may not expose standard slots.
+
+## Build problems
+
+Run a clean build from the project directory:
+
+```powershell
+.\gradlew.bat clean build
+```
+
+The project targets Minecraft 1.21.1, Java 21, Fabric, and Yarn mappings.
+

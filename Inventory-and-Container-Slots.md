@@ -10,7 +10,9 @@ When a handled inventory or container is open, ChatCraft detects the actual Mine
 
 The labels are assigned to the visible slots in their displayed row order. Always use the labels currently shown on screen.
 
-Labels are drawn in bright green at the top-left of every slot so they remain readable above item icons. A normal left-click can pick an item up onto Minecraft's cursor stack. While an item is picked up, ChatCraft shows it in a fixed `HELD` indicator at the bottom-left of the screen; clicking another slot places or swaps it normally.
+Labels are drawn in bright green at the top-left of every slot so they remain readable above item icons. A normal left-click can pick an item up onto Minecraft's cursor stack. While an item is picked up, it follows ChatCraft's virtual cursor; clicking another slot places or swaps it normally.
+
+When chat clicks a slot, a virtual cursor moves to it, briefly highlights the click target, and carries any picked-up item. This cursor is visual only: ChatCraft sends the interaction through Minecraft's slot APIs and never moves the Windows cursor or uses desktop coordinates.
 
 ChatCraft uses Minecraft's `ScreenHandler`, `Slot`, and internal slot-interaction APIs. It never relies on desktop mouse coordinates.
 

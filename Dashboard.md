@@ -14,6 +14,7 @@ https://localhost:38473
 - Twitch OAuth setup using a Client ID
 - Access-token display, copy button, validation, and direct saving
 - All gameplay, queue, cooldown, overlay, reconnect, whitelist, and blacklist settings
+- Background-mode setting so Minecraft keeps running when another application has focus
 - Connect and disconnect controls
 - Live Twitch chat messages
 - Accepted and rejected command decisions

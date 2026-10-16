@@ -25,8 +25,15 @@ Use any of these methods:
 - **Show slot overlay:** Shows or hides labels over inventory and container slots.
 - **Auto-connect:** Connects during client startup.
 - **Auto-reconnect:** Reconnects after an unexpected connection failure.
+- **Keep running when unfocused:** Disables Minecraft's pause-on-focus-loss behavior so the world continues while another application is active.
 
 Select **Save settings** after making changes. The dashboard sends settings only to the local ChatCraft server.
+
+## Release-cursor key
+
+Press `F8` by default to release the mouse without opening inventory, chat, or the pause menu. Press it again to capture the mouse. The key can be changed under **Options → Controls → Key Binds → ChatCraft**.
+
+On a single-monitor setup, use Alt-Tab after releasing the cursor. Exclusive fullscreen may be minimized by the operating system; windowed or borderless-windowed mode is needed if Minecraft should remain visibly displayed.
 
 ## Dashboard port
 

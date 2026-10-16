@@ -19,8 +19,8 @@
 ## Dashboard does not open
 
 - Run `/chatcraft status` and check the dashboard status.
-- Make sure another program is not using TCP port `38473`.
-- Use exactly `https://localhost:38473`.
+- If another program uses the selected port, choose a different dashboard port in Mod Menu.
+- Use the exact URL shown in Mod Menu or `/chatcraft dashboard`.
 - The browser certificate warning is expected for the locally generated certificate. Open the dashboard and confirm it before beginning Twitch authorization.
 - Keep Minecraft running while using the dashboard.
 

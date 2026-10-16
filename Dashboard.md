@@ -1,6 +1,6 @@
 # Local Dashboard
 
-ChatCraft 1.1.0 and newer starts a small local HTTPS dashboard with Minecraft. Open it from the clickable in-game chat message or run `/chatcraft dashboard`.
+ChatCraft 1.2.0 and newer uses a small local HTTPS dashboard for all settings and live activity. Open it from Mod Menu, the clickable in-game chat message, or `/chatcraft dashboard`.
 
 ```text
 https://localhost:38473
@@ -13,6 +13,7 @@ https://localhost:38473
 - Configured Twitch username and controls state
 - Twitch OAuth setup using a Client ID
 - Access-token display, copy button, validation, and direct saving
+- All gameplay, queue, cooldown, overlay, reconnect, whitelist, and blacklist settings
 - Connect and disconnect controls
 - Live Twitch chat messages
 - Accepted and rejected command decisions
@@ -32,7 +33,7 @@ ChatCraft does not install certificates or change system security settings.
 ## Network and token safety
 
 - The server binds only to the local loopback interface.
-- It uses the fixed TCP port `38473` so the Twitch redirect remains stable.
+- It uses TCP port `38473` by default. The port can be changed in Mod Menu if it is occupied.
 - State-changing API requests require a random dashboard-session value.
 - OAuth requests use a random state value that expires after ten minutes.
 - Twitch validates the token before ChatCraft saves it.

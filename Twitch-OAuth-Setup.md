@@ -1,13 +1,13 @@
 # Twitch OAuth Setup
 
-ChatCraft 1.1.0 and newer includes a local HTTPS dashboard that creates the Twitch authorization link, receives the redirect, validates the token, and can save it directly to the mod configuration.
+ChatCraft 1.2.0 and newer includes a local HTTPS dashboard that creates the Twitch authorization link, receives the redirect, validates the token, and can save it directly to the mod configuration.
 
 ## Register a Twitch application
 
 1. Sign in to the [Twitch Developer Console](https://dev.twitch.tv/console/apps).
 2. Select **Register Your Application**.
 3. Enter a unique name, such as `ChatCraft Local`.
-4. Add this exact OAuth Redirect URL:
+4. Add the exact OAuth Redirect URL shown in the dashboard. With the default port it is:
 
    ```text
    https://localhost:38473/oauth/callback
@@ -22,7 +22,7 @@ You do not need a client secret. Never create or enter a client secret for ChatC
 ## Authorize through the dashboard
 
 1. Start Minecraft with ChatCraft installed.
-2. Enter a world or server. ChatCraft posts a clickable dashboard link in the local Minecraft chat. You can also run `/chatcraft dashboard`.
+2. Open the dashboard through **Mods → ChatCraft → Configure → Open Web Panel**. You can also use the in-game chat link or `/chatcraft dashboard`.
 3. Open `https://localhost:38473`.
 4. Your browser will warn that the locally generated HTTPS certificate is not trusted. Confirm the local certificate once before continuing. This is expected because ChatCraft creates the certificate locally and does not install a system-wide certificate authority.
 5. Enter the Twitch **Client ID** in the dashboard.
@@ -34,9 +34,9 @@ When saved through the dashboard, ChatCraft validates the token with Twitch, che
 
 ## Important redirect rule
 
-The dashboard uses the fixed port `38473`. Twitch requires the redirect URL to match the registered URL exactly, so do not change the protocol, hostname, port, or path.
+The dashboard uses port `38473` by default. Twitch requires the redirect URL to match the registered URL exactly, so do not change the protocol, hostname, port, or path independently.
 
-If another program already uses port `38473`, close that program and restart Minecraft. `/chatcraft status` shows whether the dashboard started successfully.
+If the port is occupied, choose another port in Mod Menu, save it, and register the newly displayed redirect URL in the Twitch Developer Console.
 
 ## Security
 

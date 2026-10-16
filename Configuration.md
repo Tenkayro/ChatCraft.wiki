@@ -1,40 +1,48 @@
 # Configuration
 
-Open **Mods → ChatCraft → Configure** in Minecraft.
+ChatCraft 1.2.0 and newer is configured through the local HTTPS dashboard. Mod Menu contains only the dashboard port and an **Open Web Panel** button.
 
-## Settings
+## Open the web panel
 
-- **Twitch username:** Account that authorized the access token. This is also the channel ChatCraft joins. Capitalization does not matter, and a leading `@` or `#` is removed automatically.
-- **OAuth/access token:** Token created during the OAuth setup.
-- **Command prefix:** Optional prefix, such as `!`.
-- **Enable controls:** Enables or disables commands from Twitch.
-- **Movement duration:** Duration of movement actions in game ticks; 20 ticks are approximately one second.
+Use any of these methods:
+
+- Open **Mods → ChatCraft → Configure → Open Web Panel**.
+- Enter a world and select the dashboard link in local Minecraft chat.
+- Run `/chatcraft dashboard`.
+- Open `https://localhost:38473` when using the default port.
+
+## Web-panel settings
+
+- **Twitch username:** Account that authorized the token. This is also the channel ChatCraft joins. Capitalization does not matter; a leading `@` or `#` is removed automatically.
+- **Command prefix:** Optional prefix such as `!`.
+- **Movement duration:** Duration of movement actions in game ticks. Twenty ticks are approximately one second.
 - **Camera step:** Camera rotation per command in degrees.
 - **Queue size:** Maximum number of pending actions.
 - **Cooldown:** Minimum delay between accepted commands from the same viewer.
-- **Slot overlay:** Shows or hides labels over inventory/container slots.
+- **Whitelist:** Optional list of Twitch usernames that may submit commands.
+- **Blacklist:** Twitch usernames that may not submit commands.
+- **Enable Twitch controls:** Enables or disables commands received from Twitch.
+- **Show slot overlay:** Shows or hides labels over inventory and container slots.
 - **Auto-connect:** Connects during client startup.
 - **Auto-reconnect:** Reconnects after an unexpected connection failure.
 
-Select **Save & Done**, then use the **Connect** button or `/chatcraft connect`.
+Select **Save settings** after making changes. The dashboard sends settings only to the local ChatCraft server.
 
-Settings are stored locally in `config/chatcraft.json`. The token is not logged and the config file is ignored by this repository.
+## Dashboard port
 
-The Twitch Client ID is entered in the [local dashboard](Dashboard), not on this screen. Saving a token through the dashboard also fills in the validated Twitch username automatically.
+The port remains in Mod Menu because changing it restarts the web server. The default is `38473`; valid custom ports are `1024` through `65535`.
 
-## Prefixes
+Changing the port also changes both dashboard URLs:
 
-When a prefix is configured, every Twitch command must include it. For example, a prefix of `!` changes `W` to `!W`.
-
-## Whitelist and blacklist
-
-With Minecraft closed, edit these arrays in `config/chatcraft.json`:
-
-```json
-{
-  "whitelist": ["alloweduser"],
-  "blacklist": ["blockeduser"]
-}
+```text
+https://localhost:PORT
+https://localhost:PORT/oauth/callback
 ```
+
+Update the OAuth Redirect URL in the Twitch Developer Console after changing the port.
+
+## Storage
+
+Settings are stored locally in `config/chatcraft.json`. The OAuth token is never included in dashboard status responses or activity logs, and the config file is ignored by this repository.
 
 An empty whitelist allows every viewer who is not blacklisted. Once the whitelist contains entries, only listed Twitch usernames are accepted.

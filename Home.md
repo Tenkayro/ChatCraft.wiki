@@ -1,23 +1,7 @@
-# ChatCraft Wiki
+# ChatCraft Documentation
 
-ChatCraft is a client-side Fabric mod for Minecraft 1.21.1 that lets Twitch chat directly control Minecraft.
+The ChatCraft documentation has moved to the complete, searchable [ChatCraft Guide](https://tenkayro.github.io/ChatCraft/).
 
-Use this wiki to install the mod, connect Twitch, configure controls, and learn the available chat commands.
+The guide covers installation, Twitch OAuth, every viewer command, inventory slots, the local dashboard, OBS setup, and troubleshooting.
 
-## Documentation
-
-- [Installation](Installation)
-- [Local Dashboard](Dashboard)
-- [Twitch OAuth Setup](Twitch-OAuth-Setup)
-- [Configuration](Configuration)
-- [Commands](Commands)
-- [Inventory and Container Slots](Inventory-and-Container-Slots)
-- [Troubleshooting](Troubleshooting)
-
-## Requirements
-
-- Minecraft 1.21.1
-- Fabric Loader
-- Fabric API
-- Mod Menu
-- Java 21
+[Open the ChatCraft Guide](https://tenkayro.github.io/ChatCraft/)
